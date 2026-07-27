@@ -1,0 +1,15 @@
+{
+  "name": "plus-ultra-mha-addon",
+  "version": "1.0.0",
+  "description": "My Hero Academia quirk add-on for Minecraft Bedrock Edition",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "textures": "python3 tools/gen_textures.py",
+    "validate": "node tools/validate.mjs",
+    "test": "node --import ./tools/test-register.mjs tools/test.mjs",
+    "build": "node tools/validate.mjs && node --import ./tools/test-register.mjs tools/test.mjs && node tools/build.mjs",
+    "check": "npm run validate && npm test"
+  }
+}

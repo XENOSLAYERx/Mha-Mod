@@ -1,0 +1,39 @@
+{
+  "resource_pack_name": "plus_ultra",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "mha_hero_gauntlet": {
+      "textures": "textures/items/mha/hero_gauntlet"
+    },
+    "mha_capture_weapon": {
+      "textures": "textures/items/mha/capture_weapon"
+    },
+    "mha_quirk_serum": {
+      "textures": "textures/items/mha/quirk_serum"
+    },
+    "mha_quirk_registry": {
+      "textures": "textures/items/mha/quirk_registry"
+    },
+    "mha_hero_license": {
+      "textures": "textures/items/mha/hero_license"
+    },
+    "mha_support_drink": {
+      "textures": "textures/items/mha/support_drink"
+    },
+    "mha_trigger_drug": {
+      "textures": "textures/items/mha/trigger_drug"
+    },
+    "mha_hero_helmet": {
+      "textures": "textures/items/mha/hero_helmet"
+    },
+    "mha_hero_chestplate": {
+      "textures": "textures/items/mha/hero_chestplate"
+    },
+    "mha_hero_leggings": {
+      "textures": "textures/items/mha/hero_leggings"
+    },
+    "mha_hero_boots": {
+      "textures": "textures/items/mha/hero_boots"
+    }
+  }
+}
