@@ -1,0 +1,6 @@
+dist/
+node_modules/
+*.mcaddon
+*.mcpack
+.DS_Store
+__pycache__/

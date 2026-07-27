@@ -1,1 +1,117 @@
-# Mha-Mod
+# Plus Ultra — My Hero Academia for Minecraft Bedrock
+
+A *My Hero Academia* add-on for **Minecraft Bedrock Edition 1.21.70+**: 13 quirks,
+a stamina and mastery system, hero gear, and the drawbacks that make quirks
+interesting instead of just powerful.
+
+> Bedrock has no Forge/Fabric mods. This is a **behavior pack + resource pack**
+> add-on driven by the `@minecraft/server` Script API, packaged as a single
+> `.mcaddon`.
+
+The original one-line request and the rewritten specification it was built
+against are in [`PROMPT.md`](PROMPT.md).
+
+---
+
+## Install
+
+**Option A — build it**
+
+```bash
+npm run build          # validate → test → dist/PlusUltra.mcaddon
+```
+
+**Option B — no Node**
+
+Zip the two folders in `packs/` yourself and rename to `.mcaddon`, or import
+each folder as a loose pack in `com.mojang/development_behavior_packs` and
+`development_resource_packs`.
+
+Then:
+
+1. Open `dist/PlusUltra.mcaddon` — Minecraft imports both packs.
+2. Create or edit a world → **Behavior Packs** → activate **Plus Ultra**
+   (the resource pack is pulled in automatically by dependency).
+3. In the same world settings, turn on **Beta APIs** under *Experiments*.
+   The add-on will not run without it.
+4. Join the world. Your quirk is rolled on first join and announced on screen.
+
+## First five minutes
+
+1. Read your quirk: type `!quirk` in chat.
+2. Craft a **Hero Gauntlet** — it's the trigger for every ability:
+
+   ```
+   I . I        I = iron ingot
+   I R I        R = block of redstone
+   . I .
+   ```
+3. Hold it and **Use** (right-click / long-press) for your primary ability,
+   **Sneak + Use** for your secondary.
+4. Watch the action bar: quirk, mastery, stamina, cooldowns.
+5. Craft a **Quirk Registry** (book + gold ingot + paper) for the in-game codex.
+
+## What's in it
+
+| System | What it does |
+| --- | --- |
+| **13 quirks** | One For All, Explosion, Half-Cold Half-Hot, Hardening, Engine, Zero Gravity, Electrification, Permeation, Navel Laser, Frog, Creation, Erasure — plus Quirkless. Each has a primary, a secondary, and most have passives, melee riders and their own drawback. |
+| **Stamina** | 0–100 (more with hero rank). Abilities spend it, it regenerates, and hitting zero inflicts **Quirk Exhaustion**. |
+| **Mastery** | 1–10 **per quirk**, earned by use. Cheaper, faster, stronger — and for One For All, far less recoil. |
+| **Drawbacks** | Recoil, overheating and frostbite, short-circuits, stomach ache, dry eyes, a five-touch limit, and phase collapse. Every quirk has a real cost. |
+| **Hero gear** | Hero Gauntlet, Quirk Registry, Quirk Serum, Provisional Hero License, Capture Weapon, Support Energy Drink, Trigger, and a 4-piece Hero Costume. |
+| **HUD** | One action-bar line: quirk, mastery, stamina bar, live cooldowns, plus per-quirk readouts (heat meter, touches left, phase timer…). |
+
+Full codex: [`docs/QUIRKS.md`](docs/QUIRKS.md).
+Controls, items, recipes and commands: [`docs/CONTROLS.md`](docs/CONTROLS.md).
+
+## Repository layout
+
+```
+packs/
+  PlusUltra_BP/          behavior pack
+    items/               11 custom item definitions
+    recipes/             crafting recipes
+    scripts/
+      main.js            entry point: engine loop + event wiring
+      core/              state, stamina, mastery, HUD, commands, UI, items
+      quirks/            one file per quirk (+ index.js manifest)
+  PlusUltra_RP/          resource pack
+    attachables/         hero costume armour rendering
+    textures/            generated item + armour textures
+    texts/               en_US.lang
+tools/
+  gen_textures.py        regenerates every PNG (no dependencies)
+  gen_docs.mjs           regenerates docs/QUIRKS.md from the registry
+  validate.mjs           pre-flight checks (JSON, UUIDs, textures, imports)
+  test.mjs               logic tests against a stubbed runtime
+  build.mjs              packages dist/*.mcaddon and *.mcpack
+```
+
+## Development
+
+```bash
+npm run validate     # JSON parses, UUIDs cross-link, textures resolve, imports exist
+npm test             # maths, progression, and every ability run end to end
+npm run textures     # regenerate PNGs from tools/gen_textures.py
+npm run build        # validate + test + package
+```
+
+Adding your own quirk is one new file plus one line — see
+[`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md).
+
+## Compatibility notes
+
+- Targets `@minecraft/server` **2.0.0** (`min_engine_version` 1.21.70).
+- `scripts/core/compat.js` shims the API changes between 1.x and 2.x
+  (`applyKnockback`'s signature, `isValid` becoming a property) and wraps every
+  particle/sound call, so an unrecognised ID degrades one effect rather than
+  breaking an ability.
+- Chat commands need `world.beforeEvents.chatSend`; where that is unavailable
+  the add-on logs a notice and the `/scriptevent mha:quirk …` path still works.
+
+## License
+
+MIT. *My Hero Academia* is © Kōhei Horikoshi / Shueisha; this is an unofficial
+fan project with no affiliation and no copyrighted assets — every texture in
+the pack is generated by `tools/gen_textures.py`.

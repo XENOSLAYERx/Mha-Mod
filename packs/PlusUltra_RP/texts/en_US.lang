@@ -1,0 +1,14 @@
+pack.name=Plus Ultra - MHA Quirks
+pack.description=My Hero Academia quirks, hero gear and training for Bedrock. 13 quirks, stamina, mastery and drawbacks.
+
+item.mha:hero_gauntlet.name=Hero Gauntlet
+item.mha:capture_weapon.name=Capture Weapon
+item.mha:quirk_serum.name=Quirk Serum
+item.mha:quirk_registry.name=Quirk Registry
+item.mha:hero_license.name=Provisional Hero License
+item.mha:support_drink.name=Support Energy Drink
+item.mha:trigger_drug.name=Trigger
+item.mha:hero_helmet.name=Hero Costume Mask
+item.mha:hero_chestplate.name=Hero Costume Jacket
+item.mha:hero_leggings.name=Hero Costume Trousers
+item.mha:hero_boots.name=Hero Costume Boots

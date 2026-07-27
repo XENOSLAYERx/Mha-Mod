@@ -1,0 +1,27 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "pack.name",
+    "description": "pack.description",
+    "uuid": "b1577d0d-ba42-41c3-93a2-b4ff1edc5d60",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 70]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "caa65eb6-9eea-4655-bbf3-d617ea21c50d",
+      "version": [1, 0, 0]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "c8520ea8-03bf-4d77-86fc-0fceb5ea7007",
+      "version": [1, 0, 0]
+    }
+  ],
+  "metadata": {
+    "authors": ["Plus Ultra Add-on"],
+    "license": "MIT"
+  }
+}
